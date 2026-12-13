@@ -1,0 +1,7 @@
+# Optional: npm run dev works without credentials, using local-only fake AI.
+# For npm run dev:live, copy this file to .dev.vars and fill the API key.
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-6-luna
+# Used only when import.meta.env.DEV is true. Never set these in production.
+LOCAL_DEV_AUTH=true
+LOCAL_DEV_MOCK_AI=true

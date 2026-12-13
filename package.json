@@ -1,0 +1,53 @@
+{
+  "name": "dapjang",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.13.0 <27"
+  },
+  "scripts": {
+    "dev": "node scripts/workspace.mjs dev",
+    "dev:live": "node scripts/workspace.mjs dev-live",
+    "build": "node scripts/workspace.mjs build && node scripts/verify-build.mjs",
+    "test": "node --experimental-strip-types --import ./tests/setup.mjs --test tests/*.test.ts",
+    "test:smoke": "node scripts/smoke.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint apps packages scripts tests",
+    "security:check": "node scripts/public-check.mjs",
+    "check": "npm run security:check && npm test && npm run typecheck && npm run lint && npm run build",
+    "db:generate": "drizzle-kit generate --config packages/database/drizzle.config.ts",
+    "db:migrate:local": "node scripts/workspace.mjs migrate-local",
+    "db:migrate:remote": "node scripts/workspace.mjs migrate-remote",
+    "deploy:check": "node scripts/workspace.mjs deploy-check",
+    "deploy": "node scripts/workspace.mjs deploy",
+    "audit": "npm audit --audit-level=high"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.72.1",
+    "@cloudflare/workers-types": "4.20260515.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.41",
+    "drizzle-kit": "0.31.11",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.5.1",
+    "react-server-dom-webpack": "19.3.1",
+    "typescript": "5.9.3",
+    "vinext": "1.4.8",
+    "vite": "8.4.2",
+    "wrangler": "4.172.1"
+  },
+  "overrides": {
+    "@cloudflare/vite-plugin": {
+      "wrangler": "$wrangler",
+      "miniflare": "5.20261207.1"
+    }
+  }
+}

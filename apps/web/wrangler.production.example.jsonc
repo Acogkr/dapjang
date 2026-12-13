@@ -1,0 +1,44 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "YOUR_WORKER_NAME",
+  "main": "worker/cloudflare.ts",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "observability": {
+    "enabled": false
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "YOUR_D1_NAME",
+      "database_id": "",
+      "migrations_dir": "../../packages/database/migrations",
+      "migrations_table": "d1_migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "YOUR_R2_BUCKET"
+    }
+  ],
+  "vars": {
+    "DEPLOYMENT_TARGET": "cloudflare",
+    "OPENAI_MODEL": "gpt-6-luna",
+    "PAYMENTS_ENABLED": "false",
+    "LOCAL_DEV_AUTH": "false",
+    "LOCAL_DEV_MOCK_AI": "false",
+    "CF_ACCESS_TEAM_DOMAIN": "",
+    "CF_ACCESS_AUD": "",
+    "CF_ALLOWED_EMAILS": ""
+  },
+  "account_id": ""
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@reply/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@reply/shared": "*",
+    "zod": "4.6.7",
+    "jose": "6.2.19"
+  }
+}
